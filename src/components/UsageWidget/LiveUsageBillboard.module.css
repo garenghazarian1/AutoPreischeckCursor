@@ -1,0 +1,172 @@
+/* === LiveUsageBillboard.module.css === */
+
+/* Card wrapper */
+.wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 1rem 1.25rem 1rem; /* slightly tighter */
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 8px 24px var(--color-shadow);
+  margin-top: 1rem;
+}
+
+/* Soft branded glow in the background */
+.backGlow {
+  position: absolute;
+  inset: -40% -20% auto -20%;
+  height: 260px;
+  background: radial-gradient(
+      60% 60% at 30% 40%,
+      var(--color-gradient-start) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 45% at 70% 30%,
+      var(--color-gradient-mid) 0%,
+      transparent 70%
+    );
+  filter: blur(32px) saturate(120%);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Header row: "live" pill + date/label */
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.livePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: var(--color-info-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  box-shadow: 0 4px 10px var(--color-shadow-primary);
+}
+
+.dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 0 rgba(5, 53, 84, 0.35);
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(5, 53, 84, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(5, 53, 84, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(5, 53, 84, 0);
+  }
+}
+
+.date {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* NEW: Inline row for tagline + count + subline */
+.inlineRow {
+  display: flex;
+  align-items: baseline; /* aligns number nicely with text */
+  gap: 0.75rem;
+  flex-wrap: nowrap; /* keep one line on normal screens */
+  min-height: 0; /* avoid extra vertical space */
+}
+
+/* Tagline */
+.tagline {
+  color: var(--color-label);
+  font-size: 0.95rem;
+  margin: 0; /* tighten */
+  white-space: nowrap;
+}
+
+/* Big counter */
+.count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0.1rem 0 0.1rem;
+  color: var(--title);
+  text-shadow: 0 2px 12px var(--color-shadow-primary);
+}
+.count span {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  line-height: 1;
+}
+
+/* Inline tweaks */
+.countInline {
+  margin: 0;
+}
+.inlineRow .count span {
+  font-size: clamp(1.75rem, 5vw, 3rem); /* a bit smaller when inline */
+}
+
+/* Subline */
+.subline {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.sublineInline {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Error banner */
+.error {
+  margin-top: 0.75rem;
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+  border: 1px solid var(--color-error-border);
+  border-radius: 12px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* Small screens: allow wrapping to two lines if needed */
+@media (max-width: 520px) {
+  .wrap {
+    padding: 0.9rem 1rem;
+    border-radius: 16px;
+  }
+  .inlineRow {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  .tagline {
+    font-size: 0.9rem;
+  }
+  .subline {
+    font-size: 0.8rem;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+  }
+}

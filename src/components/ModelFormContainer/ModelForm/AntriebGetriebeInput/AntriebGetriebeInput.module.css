@@ -1,0 +1,168 @@
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+/* Block wrapper for each group */
+.fieldBlock {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+/* Small, badge-like label */
+.groupTitle {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: 999px;
+  background: var(--color-info-bg);
+  color: var(--title);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  width: fit-content;
+}
+
+/* Segmented control wrapper */
+.segmented {
+  position: relative; /* anchor ❌ */
+  display: flex;
+  flex-wrap: wrap; /* wrap on small screens */
+  gap: 0.4rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  background: var(--color-white);
+  padding: 0.45rem 2rem 0.45rem 0.45rem; /* room for ❌ on right */
+  box-sizing: border-box;
+}
+
+/* Each segment (button-like radio) */
+.segment {
+  position: relative;
+  flex: 1 1 180px; /* neat columns; wraps as needed */
+  min-width: 140px;
+  display: grid;
+  place-items: center;
+  height: 2.2rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  background: var(--color-bg-light);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Hide native radio, keep it accessible */
+.input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Label text */
+.text {
+  position: relative;
+  z-index: 2;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-dark);
+  text-align: center;
+  padding: 0 0.4rem;
+  line-height: 1rem;
+  word-break: word-break;
+}
+
+/* Selected background overlay */
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  background: var(--color-primary); /* dark blue */
+  border-radius: 8px;
+  transition: opacity 0.25s ease;
+}
+
+/* Checked styles (always win) */
+.input:checked + .text {
+  color: var(--color-white);
+}
+.input:checked ~ .bg {
+  opacity: 1;
+}
+
+/* ── Hover/active only on UNCHECKED items ───────────────────────── */
+.segment:hover .input:not(:checked) + .text {
+  color: var(--color-primary);
+}
+.segment:hover .input:not(:checked) ~ .bg {
+  opacity: 0.08;
+} /* subtle hover tint */
+.segment:active .input:not(:checked) ~ .bg {
+  opacity: 0.16;
+}
+
+/* Ensure CHECKED stays dark blue even while hovered/focused */
+.segment:hover .input:checked + .text {
+  color: var(--color-white);
+}
+.segment:hover .input:checked ~ .bg {
+  opacity: 1;
+}
+
+/* Focus-visible ring (keyboard users) */
+.input:focus-visible ~ .bg {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* ❌ reset inside wrapper (no chrome) */
+.clearIcon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 3;
+  font-size: 0.95rem;
+  line-height: 1;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--color-muted-dark);
+  cursor: pointer;
+  padding: 0;
+}
+.clearIcon:hover {
+  color: var(--color-error-text);
+}
+
+/* Mobile tweaks */
+@media (max-width: 520px) {
+  .fieldBlock {
+    max-width: 100%;
+  }
+  .segment {
+    flex: 1 1 calc(50% - 0.4rem); /* two columns on small screens */
+    min-width: 0;
+    height: 2.4rem;
+  }
+  .text {
+    font-size: 0.85rem;
+  }
+  .clearIcon {
+    right: 4px;
+    top: 4px;
+    font-size: 0.9rem;
+  }
+}

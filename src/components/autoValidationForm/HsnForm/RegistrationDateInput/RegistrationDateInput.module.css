@@ -1,0 +1,110 @@
+/* Container matches other fields exactly */
+.inputGroup {
+  width: 100%;
+  max-width: 300px;
+  height: 2.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.6rem;
+  border-radius: 12px;
+  position: relative;
+}
+
+/* Label (same as HSN/TSN) */
+.inputLabel {
+  font-size: 0.7rem; /* match HSNForm */
+  color: var(--color-label);
+  margin-right: 0.3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+/* Optional text */
+.optionalText {
+  font-size: 0.7rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-hint-text);
+  margin-left: 4px;
+}
+
+/* Wrapper for the three dropdowns */
+.dateWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  align-items: center;
+}
+
+/* Row of TT/MM/JJJJ selects */
+.dateSplitGroup {
+  display: flex;
+  gap: 0.2rem;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-gradient-start);
+  border-radius: 12px;
+  height: 100%;
+}
+
+/* Individual dropdown */
+.dateInput {
+  flex: 1;
+  height: 100%;
+  padding: 0 0.3rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  background-color: var(--color-white);
+  color: var(--color-text-dark);
+  text-align: center;
+  text-align-last: center;
+  transition: border-color 0.2s ease;
+  appearance: none;
+}
+
+/* Focus */
+.dateInput:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+/* Dropdown options */
+.dateInput option {
+  font-size: 0.95rem;
+}
+
+/* Clear (❌) button — now inside the same row, properly positioned */
+.clearIcon {
+  position: absolute;
+  right: -1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0.5;
+  user-select: none;
+  transition: opacity 0.2s ease;
+  z-index: 2;
+}
+
+.clearIcon:hover {
+  opacity: 1;
+}
+
+/* Responsive fix for small screens */
+@media (max-width: 420px) {
+  .dateSplitGroup {
+    gap: 0.4rem;
+  }
+
+  .dateInput {
+    width: 100%;
+  }
+}

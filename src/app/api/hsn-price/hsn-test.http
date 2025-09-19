@@ -1,0 +1,9 @@
+POST http://localhost:3000/api/hsn-price
+Content-Type: application/json
+
+{
+  "hsn": "0588",
+  "tsn": "ASO",
+  "km": 120000,
+  "modelYear": 2015
+}

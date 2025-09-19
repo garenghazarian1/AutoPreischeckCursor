@@ -1,0 +1,161 @@
+.inputGroup {
+  width: 100%;
+  min-height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* CHANGED: was center */
+  gap: 0.6rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.label {
+  flex: 0 0 120px; /* CHANGED: fix label column */
+  min-width: 120px;
+  font-size: 0.9rem;
+  color: var(--color-label);
+  white-space: nowrap;
+  text-align: left;
+}
+
+.rangeRow {
+  position: relative; /* anchor ❌ */
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-right: 2rem; /* space for ❌ */
+  box-sizing: border-box;
+  height: 2.2rem;
+}
+
+.inputWrapper {
+  position: relative;
+  max-width: 300px;
+  flex: 1 1 0;
+}
+
+.input {
+  width: 100%;
+  max-width: 300px;
+  height: 100%;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.7rem; /* your choice */
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  background: var(--color-white);
+  color: var(--color-text-dark);
+  transition: border-color 0.25s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-shadow-primary);
+}
+
+/* Small segmented toggle */
+.unitToggle {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  overflow: hidden;
+  height: 100%;
+}
+
+.unitBtn {
+  appearance: none;
+  background: var(--color-bg-light);
+  border: none;
+  padding: 0 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.unitBtn + .unitBtn {
+  border-left: 1px solid var(--color-border-light);
+}
+
+.unitBtn:hover {
+  background: var(--color-dropdown-hover);
+}
+
+/* Selected (clicked) uses brand dark blue */
+.unitBtn[aria-pressed="true"],
+.unitBtn.active {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+.unitBtn[aria-pressed="true"]:hover {
+  background: var(--color-primary); /* keep solid on hover */
+}
+
+.unitBtn:active {
+  background: var(--color-primary-hover);
+}
+
+.unitBtn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* ❌ inside the row */
+.clearIcon {
+  position: absolute;
+  right: -8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+  line-height: 1;
+  background: transparent;
+  border: none;
+  color: var(--color-muted-dark);
+  cursor: pointer;
+  padding: 0;
+}
+
+.clearIcon:hover {
+  color: var(--color-error-text);
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .inputGroup {
+    flex-direction: column;
+    align-items: flex-start; /* CHANGED: ensure label hugs left */
+    max-width: 100%;
+    gap: 0.4rem;
+  }
+
+  .label {
+    flex: none; /* CHANGED: let it size naturally in column */
+    width: 100%; /* optional: full-width label row */
+    margin: 0; /* keep flush left */
+  }
+
+  .rangeRow {
+    flex-wrap: wrap;
+    height: auto;
+    padding-right: 1.6rem;
+    width: 100%; /* keep fields full width under label */
+  }
+
+  .input,
+  .unitToggle {
+    height: 2.4rem;
+  }
+
+  .clearIcon {
+    right: -8rem;
+    font-size: 0.9rem;
+  }
+}

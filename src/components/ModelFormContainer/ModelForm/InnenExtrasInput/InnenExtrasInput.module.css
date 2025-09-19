@@ -1,0 +1,174 @@
+/* src/components/ModelFormContainer/ModelForm/InnenExtrasInput/InnenExtrasInput.module.css */
+
+/* Scoped to this component only */
+.container {
+  --control-h: 2.2rem; /* local sizing token */
+
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.fieldBlock {
+  width: 100%;
+  max-width: 960px; /* roomy for many options */
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+/* Badge-like label */
+.label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: 999px;
+  background: var(--color-info-bg);
+  color: var(--title);
+  font-size: 0.82rem; /* smaller */
+  font-weight: 600;
+  width: fit-content;
+  letter-spacing: 0.01em;
+  margin-top: 0.5rem;
+}
+
+/* Box holding chips + ❌ */
+.chipsBox {
+  position: relative; /* anchor ❌ */
+  border: 1px solid var(--color-border-light);
+  border-radius: 10px;
+  background: var(--color-white);
+  padding: 0.5rem 2rem 0.5rem 0.5rem; /* space for ❌ on right */
+  box-sizing: border-box;
+  transition: border-color 0.25s ease, box-shadow 0.2s ease;
+}
+.chipsBox:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-shadow-primary);
+}
+
+/* Chip layout */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Checkbox chip — unified only for this component */
+.chipToggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: var(--control-h);
+  height: var(--control-h); /* base; may grow if wrapping */
+  padding: 0 0.6rem;
+
+  border: 1px solid var(--color-border-light);
+  border-radius: 999px;
+  background: var(--color-bg-light);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+
+  flex: 1 1 220px;
+  min-width: 180px;
+  max-width: 100%;
+}
+
+.chipToggle > input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Smaller text */
+.chipText {
+  font-size: 0.82rem;
+  color: var(--color-text-dark);
+  line-height: 1rem;
+  text-align: center;
+  word-break: break-word;
+  padding: 0 0.2rem;
+}
+
+/* States */
+.chipToggle:hover {
+  background: var(--color-dropdown-hover);
+}
+.chipToggle:has(input:checked) {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.chipToggle:has(input:checked) .chipText {
+  color: var(--color-white);
+}
+
+/* ❌ clear — no border/background */
+.clearIcon {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+  line-height: 1;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--color-muted-dark);
+  cursor: pointer;
+  padding: 0;
+}
+.clearIcon:hover {
+  color: var(--color-error-text);
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .fieldBlock {
+    max-width: 100%;
+  }
+
+  .chipToggle {
+    flex: 1 1 calc(50% - 0.5rem);
+    min-width: 0;
+    padding: 0 0.5rem;
+    min-height: 2.4rem; /* touch-friendly */
+    height: auto; /* allow wrap if needed */
+  }
+
+  .chipText {
+    font-size: 0.78rem;
+    line-height: 1rem;
+  }
+
+  .clearIcon {
+    right: 0.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+.moreToggleRow {
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+.moreBtn {
+  background: transparent;
+  border: 0;
+  color: var(--color-primary, #053554);
+  text-decoration: underline;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+.moreBtn:hover {
+  text-decoration: none;
+}

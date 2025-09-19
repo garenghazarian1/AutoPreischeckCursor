@@ -1,0 +1,91 @@
+/* Dim backdrop */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, #000 16%, transparent);
+  backdrop-filter: blur(2px) saturate(1.05);
+  z-index: 9999;
+}
+
+/* Layout */
+.loaderContainer {
+  display: grid;
+  gap: 0.6rem;
+  place-items: center;
+}
+
+/* Ring container (transparent center) */
+.ring {
+  position: relative;
+  width: var(--loader-size);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+}
+
+/* White track (thin ring) */
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fff;
+  /* Keep only a thin ring, remove center */
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--ring-thickness)),
+    #000 0
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--ring-thickness)),
+    #000 0
+  );
+}
+
+/* Moving dark-blue line along the border */
+.ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--loader-color) 0 var(--arc-deg),
+    transparent var(--arc-deg) 360deg
+  );
+  animation: spin 2000ms linear infinite;
+  /* Keep only the same thin ring band */
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--ring-thickness)),
+    #000 0
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--ring-thickness)),
+    #000 0
+  );
+}
+
+/* Label */
+.text {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--loader-color);
+}
+
+/* Animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ring::after {
+    animation: none;
+  }
+}

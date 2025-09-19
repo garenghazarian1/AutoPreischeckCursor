@@ -1,0 +1,53 @@
+🔍 Two Search Modes:
+
+HSN/TSN + KM form
+
+Brand → Model → Type + KM form
+
+⚙️ Dynamic Filtering for models/types based on selected brand
+
+🧠 OpenAI API Integration:
+
+Clean and smart prompt returns 3 price tiers (min, market, max)
+
+💾 Local car database (carDataOutput.json) with clean hierarchy and dynamic filtering
+
+💬 Live field validation on both forms
+
+🚨 Error handling + warning messages for incomplete inputs
+
+📄 Custom 404 page (Not Found)
+
+📥 Loading spinner (SVG) while waiting for OpenAI response
+
+🗂️ App Manifest created for PWA behavior
+
+🌍 Multilingual & Platform Support
+🌐 Custom i18n setup (uses next-intl fallback system-free)
+
+🇩🇪 Default language: German (but multilingual-ready)
+
+🌐 Uses locales/*.json for translation
+
+📱 Favicon set for Android, iOS, Desktop
+
+📲 Responsive design using media queries
+
+💅 UI/UX & Animations
+🖼️ Logo image or inline SVG choice
+
+🎥 Framer Motion used for:
+
+Title/subtitle fade/slide-in
+
+Staggered input animations
+
+Modal entry animation
+
+Button hover effects
+
+🧠 Tooltip + Input info tips with helpful visuals and explanations
+
+🎨 Consistent color and spacing (CSS Modules)
+
+📱 Designed mobile-first

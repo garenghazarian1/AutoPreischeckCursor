@@ -1,0 +1,109 @@
+.detectedBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  max-width: 480px;
+  width: 100%;
+  margin: 0.75rem auto;
+  padding: 1rem 1.2rem;
+
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border-radius: 0.8rem;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 18px var(--color-shadow-primary),
+    0 0 12px rgba(5, 53, 84, 0.05);
+
+  color: var(--color-text);
+  font-family: "Inter", "Roboto", Arial, sans-serif;
+  line-height: 1.5;
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient bar */
+.detectedBox::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--color-gradient-start),
+    var(--color-gradient-mid),
+    var(--color-gradient-end)
+  );
+  box-shadow: 0 0 8px rgba(5, 53, 84, 0.2);
+}
+
+/* Hover state */
+.detectedBox:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 8px 30px rgba(5, 53, 84, 0.25), 0 0 25px rgba(5, 53, 84, 0.15);
+  border-color: var(--color-primary);
+}
+
+/* Title (only the "Erkanntes Fahrzeug") */
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.02em;
+}
+
+/* Brand & model */
+.mainField {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Other details (HSN, TSN, all tech specs) */
+.infoField {
+  font-size: 0.8rem;
+  color: var(--color-text-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Icons unified */
+.detectedBox svg {
+  stroke: var(--color-muted);
+  transition: stroke 0.3s ease;
+}
+.detectedBox:hover svg {
+  stroke: var(--color-primary);
+}
+
+/* Technical grid */
+.techDetails {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border-light);
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .detectedBox {
+    padding: 0.8rem 1rem;
+  }
+  .mainField,
+  .infoField {
+    font-size: 0.75rem;
+  }
+  .techDetails {
+    grid-template-columns: 1fr;
+  }
+}

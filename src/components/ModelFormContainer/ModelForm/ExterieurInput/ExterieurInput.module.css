@@ -1,0 +1,204 @@
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.groupTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--title);
+}
+
+/* Block wrapper for each group */
+.fieldBlock {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem;
+}
+
+/* Badge-like label */
+.label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: 999px;
+  background: var(--color-info-bg);
+  color: var(--title);
+  font-size: 0.85rem;
+  font-weight: 600;
+  width: fit-content;
+}
+
+/* Box that houses chips + ❌ */
+.chipsBox {
+  position: relative; /* anchor ❌ */
+  border: 1px solid var(--color-border-light);
+  border-radius: 10px;
+  background: var(--color-white);
+  padding: 0.6rem 2rem 0.6rem 0.6rem; /* room for ❌ on right */
+  box-sizing: border-box;
+  transition: border-color 0.25s ease, box-shadow 0.2s ease;
+}
+.chipsBox:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-shadow-primary);
+}
+
+/* Chip layout */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Color chip (radio) */
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: 999px;
+  background: var(--color-bg-light);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+  flex: 1 1 200px;
+  min-width: 160px;
+}
+.chip > input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+.chipText {
+  font-size: 0.9rem;
+  color: var(--color-text-dark);
+  line-height: 1.1rem;
+}
+
+/* Hover + selected */
+.chip:hover {
+  background: var(--color-dropdown-hover);
+}
+.chip:has(input:checked) {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.chip:has(input:checked) .chipText {
+  color: var(--color-white);
+}
+.chip:has(input:checked) .swatch {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+/* Toggle chips (checkbox) for Finish */
+.chipToggle {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: 999px;
+  background: var(--color-bg-light);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+  flex: 1 1 200px;
+  min-width: 140px;
+}
+
+.chipToggle > input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chipToggle:hover {
+  background: var(--color-dropdown-hover);
+}
+
+.chipToggle:has(input:checked) {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.chipToggle:has(input:checked) .chipText {
+  color: var(--color-white);
+}
+
+/* ❌ Clear buttons (no border/bg) */
+.clearIcon {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+  line-height: 1;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--color-muted-dark);
+  cursor: pointer;
+  padding: 0;
+}
+.clearIcon:hover {
+  color: var(--color-error-text);
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .fieldBlock {
+    max-width: 100%;
+  }
+  .chip,
+  .chipToggle {
+    flex: 1 1 calc(50% - 0.5rem);
+    min-width: 0;
+  }
+  .chipText {
+    font-size: 0.85rem;
+  }
+  .clearIcon {
+    right: 0.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+.moreToggleRow {
+  margin-top: 6px;
+}
+
+.moreBtn {
+  background: transparent;
+  border: 0;
+  color: var(--color-primary, #053554);
+  text-decoration: underline;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+.moreBtn:hover {
+  text-decoration: none;
+}

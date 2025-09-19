@@ -1,0 +1,230 @@
+/* Container */
+.titleContainer {
+  position: relative; /* anchor neon lines and keep them inside */
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* animated background gradient */
+  background: linear-gradient(
+    132deg,
+    #00000092,
+    #64aaca81,
+    #2626e37e,
+    #1207a779,
+    #3fbeda82,
+    #ffffff
+  );
+  background-size: 400% 400%;
+  animation: BackgroundGradient 15s ease infinite;
+}
+
+@keyframes BackgroundGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Neon lines layer (behind the title) */
+.neonLines {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* behind the title */
+  pointer-events: none;
+}
+
+/* Base line */
+.line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.9),
+    0 0 16px 6px rgba(255, 255, 255, 0.55),
+    0 0 36px 12px rgba(255, 255, 255, 0.35);
+  will-change: transform;
+  opacity: 0.95;
+}
+
+/* leading glow balls */
+.line::before,
+.line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px 4px rgba(255, 255, 255, 0.95),
+    0 0 24px 8px rgba(255, 255, 255, 0.6),
+    0 0 48px 16px rgba(255, 255, 255, 0.4);
+}
+
+/* Positions + motion (with 1s pause at the end) */
+.left {
+  top: calc(18% - var(--line-gap, 16%));
+  animation: sweepLeftPause var(--line-total-left) linear infinite;
+}
+.left::before {
+  left: 0%;
+}
+.left::after {
+  display: none;
+}
+
+.right {
+  top: calc(83% + var(--line-gap, 16%));
+  animation: sweepRightPause var(--line-total-right) linear infinite;
+}
+.right::after {
+  left: 100%;
+}
+.right::before {
+  display: none;
+}
+
+/* Move across, then HOLD ~1s before restarting */
+@keyframes sweepRightPause {
+  0% {
+    transform: translateX(-100%);
+  }
+  76.47% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes sweepLeftPause {
+  0% {
+    transform: translateX(100%);
+  }
+  76.47% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Title — centered with label under it, right edge aligned */
+.mainTitle {
+  position: relative; /* above the lines */
+  z-index: 1;
+  margin: 0;
+  display: block; /* not flex */
+  text-align: center; /* center the stack */
+  font-size: clamp(1.25rem, 4vw + 0.25rem, 3.25rem);
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--title);
+}
+
+.titleStack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem; /* vertical gap */
+}
+
+/* Logo (animated behind title) */
+.brandIcon {
+  position: absolute; /* ensure it isn't pinned */
+  left: var(--brand-left, 12%); /* move more right by lowering this % */
+  top: var(--brand-top, 10%);
+  will-change: transform, z-index;
+  animation: carDriveCycle 10s linear infinite;
+  width: clamp(2.2em, 1em + 2.8vw, 4.2em);
+  height: auto;
+}
+
+/* Site name text */
+.siteName {
+  color: var(--title);
+  z-index: 3;
+}
+.siteNameSS {
+  color: #1f78ca;
+}
+
+.aiCore {
+  text-transform: uppercase;
+  align-self: flex-end;
+  font-weight: 400;
+  font-size: clamp(0.6rem, 0.9vw, 0.8rem);
+  color: var(--title);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.25);
+}
+
+/* Animated car logo timeline:
+   0–40%     : wait at home (4s)
+   40–65%    : drive left off-screen (2.5s)
+   65%       : jump to right edge, go behind text
+   65–95%    : drive right→left back to home (3s) behind text
+   95–100%   : settle at home, pop in front for next loop
+*/
+@keyframes carDriveCycle {
+  0%,
+  39.999% {
+    transform: translateX(0) translateY(0.03em);
+    z-index: 2; /* in front while waiting */
+  }
+  40% {
+    transform: translateX(0) translateY(0.03em);
+    z-index: 2;
+  }
+  65% {
+    transform: translateX(-140vw) translateY(0.03em);
+    z-index: 2;
+  }
+  65.001% {
+    transform: translateX(140vw) translateY(0.03em);
+    z-index: 0; /* behind the title */
+  }
+  95% {
+    transform: translateX(0) translateY(0.03em);
+    z-index: 0; /* still behind */
+  }
+  100% {
+    transform: translateX(0) translateY(0.03em);
+    z-index: 2; /* back in front for next wait */
+  }
+}
+
+/* Optional: very narrow phones */
+@media (max-width: 360px) {
+  .mainTitle {
+    font-size: clamp(1.1rem, 5.5vw, 1.6rem);
+  }
+}
+@media (max-width: 600px) {
+  .mainTitle {
+    font-size: clamp(1.1rem, 5.5vw, 1.6rem);
+  }
+}
+
+.moreMenuFixed {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10000;
+  display: flex;
+  gap: 8px;
+}

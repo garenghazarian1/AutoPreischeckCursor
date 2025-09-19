@@ -1,0 +1,118 @@
+/* src/components/ModelFormContainer/ModelForm/KmInput/KmInput.module.css */
+
+.inputGroup {
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Wrapper around the whole right side (row + messages) */
+.inputWrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* 🔒 Fixed-height row anchoring input, ❌, suffix, and dropdown */
+.inputRow {
+  position: relative;
+  min-height: 2.4rem; /* same as input height */
+}
+
+/* Base input */
+.input {
+  width: 100%;
+  min-height: 2.4rem;
+  padding: 0.5rem 3.1rem 0.5rem 0.6rem; /* room for ❌ (right) + 'km' suffix */
+  font-size: 0.95rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  background-color: var(--color-white);
+  color: var(--color-text-dark);
+  font-variant-numeric: tabular-nums;
+  text-align: left; /* caret on the left */
+  padding: 0.5rem 3.1rem 0.5rem 0.6rem;
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+/* 🔴 error border */
+.inputError {
+  border-color: var(--color-error);
+}
+
+/* ❌ stays vertically centered relative to the fixed-height row */
+.clearIcon {
+  position: absolute;
+  right: 2.2rem; /* leave space for the 'km' suffix */
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--color-muted-dark);
+}
+.clearIcon:hover {
+  color: var(--color-error-text);
+}
+
+/* 'km' suffix pinned at the far right */
+.kmSuffix {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+}
+
+/* Dropdown anchored to the fixed-height row */
+.kmDropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: 6px;
+  box-shadow: 0 4px 10px var(--color-shadow-light);
+  max-height: 150px;
+  overflow-y: auto;
+  z-index: 5;
+}
+
+.kmOption {
+  padding: 0.5rem;
+  cursor: pointer;
+}
+.kmOption:hover {
+  background-color: var(--color-hover-light);
+}
+
+/* Messages below the row — won’t change row height */
+.errorText {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--color-error-text);
+}
+
+.doneText {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--color-success, #16a34a);
+}
+
+.clearIcon {
+  right: 2.2rem;
+}
+.kmSuffix {
+  right: 0.6rem;
+}

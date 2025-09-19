@@ -1,0 +1,119 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.box {
+  width: 95%;
+  max-width: 680px;
+  max-height: 90vh;
+  background: rgba(255, 255, 255, 0.779);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+  border-radius: 20px;
+  padding: 2rem 0.5rem;
+  overflow-y: auto;
+  color: #ffffff;
+  position: relative;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.closeButton {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #053554;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.closeButton:hover {
+  transform: scale(1.2);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 1rem 0 2rem;
+}
+
+/* Box styling for result line */
+
+.resultLine {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border-left: 6px solid transparent;
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.6;
+  box-shadow: 0 1px 4px rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease;
+  background-color: rgba(36, 34, 34, 0.565);
+}
+
+/* Just simple left-border indicators */
+.low {
+  border-left-color: #16a34a; /* green-600 */
+}
+
+.market {
+  border-left-color: #d97706; /* amber-600 */
+}
+
+.max {
+  border-left-color: #dc2626; /* red-600 */
+}
+
+.resultIcon {
+  font-size: 1.4rem;
+  line-height: 1;
+  padding-top: 0.2rem;
+}
+
+.resultText {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  text-align: left;
+  color: #e5e5e5;
+  word-break: break-word;
+}
+
+.footer {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  text-align: center;
+  color: #000000;
+}
+
+/* Responsive improvement */
+@media (max-width: 600px) {
+  .resultLine {
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  .resultIcon {
+    font-size: 1.2rem;
+  }
+
+  .resultText {
+    font-size: 0.95rem;
+  }
+}
